@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand palette - HSL */
+    --brand-orange: 24 100% 55%;
+    --brand-yellow: 48 100% 58%;
+    --brand-aqua: 187 95% 55%;
+    --brand-lime: 92 75% 50%;
+    --brand-red: 4 90% 58%;
+    --brand-white: 0 0% 100%;
+
+    --background: 24 100% 55%;
+    --foreground: 0 0% 100%;
+
+    --card: 24 95% 60%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 24 95% 60%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 92 75% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 187 95% 55%;
+    --secondary-foreground: 220 50% 12%;
+
+    --muted: 30 60% 70%;
+    --muted-foreground: 0 0% 100%;
+
+    --accent: 187 95% 55%;
+    --accent-foreground: 220 50% 12%;
+
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100% / 0.2;
+    --input: 0 0% 100% / 0.2;
+    --ring: 92 75% 50%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(24 100% 55%) 0%, hsl(36 100% 56%) 40%, hsl(48 100% 60%) 100%);
+    --gradient-sun: radial-gradient(circle at 30% 20%, hsl(48 100% 65%), transparent 60%), linear-gradient(180deg, hsl(24 100% 55%), hsl(40 100% 58%));
+    --gradient-cta: linear-gradient(135deg, hsl(92 75% 50%), hsl(100 80% 55%));
+    --gradient-card: linear-gradient(160deg, hsl(0 0% 100% / 0.18), hsl(0 0% 100% / 0.05));
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(92 75% 50% / 0.6);
+    --shadow-card: 0 20px 50px -10px hsl(20 80% 20% / 0.35);
+    --shadow-cta: 0 10px 30px -5px hsl(92 75% 40% / 0.6);
+
+    --sidebar-background: 24 100% 55%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 92 75% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 187 95% 55%;
+    --sidebar-accent-foreground: 220 50% 12%;
+    --sidebar-border: 0 0% 100%;
+    --sidebar-ring: 92 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-foreground font-body antialiased;
+    background: var(--gradient-hero);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-aqua { color: hsl(var(--brand-aqua)); }
+  .text-red-brand { color: hsl(var(--brand-red)); }
+  .bg-lime-brand { background-color: hsl(var(--brand-lime)); }
+  .gradient-cta { background: var(--gradient-cta); }
+  .gradient-card { background: var(--gradient-card); }
+  .gradient-sun { background: var(--gradient-sun); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card-soft { box-shadow: var(--shadow-card); }
+  .shadow-cta { box-shadow: var(--shadow-cta); }
+
+  .text-stroke-dark {
+    text-shadow: 0 4px 20px hsl(20 80% 20% / 0.4);
+  }
+
+  /* Premium shine sweep on hover */
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, hsl(0 0% 100% / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .shine:hover::before {
+    transform: translateX(120%);
+  }
+
+  /* Animated gradient text */
+  .text-gradient-animate {
+    background: linear-gradient(90deg,
+      hsl(var(--brand-aqua)),
+      hsl(var(--brand-lime)),
+      hsl(var(--brand-yellow)),
+      hsl(var(--brand-aqua)));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+
+  /* Soft floating tilt */
+  .tilt-hover {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  }
+  .tilt-hover:hover {
+    transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px);
+  }
+}
